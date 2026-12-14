@@ -1,1 +1,9 @@
-{"rewrites":[{"source":"/api/(.*)","destination":"/api/index.php"},{"source":"/(.*)","destination":"/api/index.php"}]}
+﻿{
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/((?!build|css|js|images|fonts|favicon\\.ico).*)",
+      "destination": "/api/index.php"
+    }
+  ]
+}
