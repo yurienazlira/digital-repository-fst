@@ -1,4 +1,4 @@
-@extends('layouts.panel')
+﻿@extends('layouts.panel')
 
 @section('title', __('ui.dashboard.admin_title').' - Digital Repository FST UIN Jakarta')
 
@@ -89,7 +89,8 @@
             </a>
 
             {{-- Kategori dan Program Studi --}}
-            <div class="quick-card is-disabled" aria-disabled="true">
+            <a href="{{ route('admin.references.index') }}"
+               class="quick-card">
 
                 <span class="quick-icon" aria-hidden="true">
                     &#128193;
@@ -97,17 +98,17 @@
 
                 <span class="quick-title">
                     {{ __('ui.dashboard.reference') }}
-                    <span class="quick-tag">{{ __('ui.dashboard.coming_soon') }}</span>
                 </span>
 
                 <span class="quick-desc">
                     {{ __('ui.dashboard.reference_description') }}
                 </span>
 
-            </div>
+            </a>
 
             {{-- Pengumuman --}}
-            <div class="quick-card is-disabled" aria-disabled="true">
+            <a href="{{ route('admin.announcements.index') }}"
+               class="quick-card">
 
                 <span class="quick-icon" aria-hidden="true">
                     &#128226;
@@ -115,14 +116,13 @@
 
                 <span class="quick-title">
                     {{ __('ui.dashboard.announcements') }}
-                    <span class="quick-tag">{{ __('ui.dashboard.coming_soon') }}</span>
                 </span>
 
                 <span class="quick-desc">
                     {{ __('ui.dashboard.announcements_description') }}
                 </span>
 
-            </div>
+            </a>
 
         </div>
     </section>

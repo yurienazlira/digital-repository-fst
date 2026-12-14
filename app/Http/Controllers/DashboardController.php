@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Announcement;
 use App\Models\Category;
 use App\Models\Document;
 use App\Models\ProgramStudi;
@@ -11,9 +12,6 @@ use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    /**
-     * Dashboard umum untuk semua user yang sudah login.
-     */
     public function index(Request $request): View
     {
         /** @var User $user */
@@ -22,12 +20,10 @@ class DashboardController extends Controller
         return view('dashboard.index', [
             'user' => $user,
             'myDocuments' => $this->countOwnedDocuments($user),
+            'announcements' => Announcement::visible()->latest()->get(),
         ]);
     }
 
-    /**
-     * Dashboard khusus admin.
-     */
     public function admin(): View
     {
         return view('dashboard.admin', [
@@ -41,9 +37,6 @@ class DashboardController extends Controller
         ]);
     }
 
-    /**
-     * Area dosen (dosen dan admin).
-     */
     public function dosen(Request $request): View
     {
         /** @var User $user */
@@ -59,9 +52,6 @@ class DashboardController extends Controller
         ]);
     }
 
-    /**
-     * Area mahasiswa (mahasiswa dan admin).
-     */
     public function mahasiswa(Request $request): View
     {
         /** @var User $user */

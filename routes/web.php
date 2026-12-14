@@ -1,6 +1,8 @@
-<?php
+﻿<?php
 
+use App\Http\Controllers\Admin\AnnouncementController;
 use App\Http\Controllers\Admin\DocumentModerationController;
+use App\Http\Controllers\Admin\ReferenceController;
 use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -225,9 +227,22 @@ Route::middleware(['auth', 'role:admin'])
             'reject',
         ])->whereNumber('document')
             ->name('documents.moderation.reject');
+        // Kategori & Program Studi
+        Route::get('/references', [ReferenceController::class, 'index'])->name('references.index');
+        Route::post('/references/categories', [ReferenceController::class, 'storeCategory'])->name('references.categories.store');
+        Route::put('/references/categories/{category}', [ReferenceController::class, 'updateCategory'])->name('references.categories.update');
+        Route::delete('/references/categories/{category}', [ReferenceController::class, 'destroyCategory'])->name('references.categories.destroy');
+        Route::post('/references/prodi', [ReferenceController::class, 'storeProdi'])->name('references.prodi.store');
+        Route::put('/references/prodi/{programStudi}', [ReferenceController::class, 'updateProdi'])->name('references.prodi.update');
+        Route::delete('/references/prodi/{programStudi}', [ReferenceController::class, 'destroyProdi'])->name('references.prodi.destroy');
+
+        // Pengumuman
+        Route::get('/announcements', [AnnouncementController::class, 'index'])->name('announcements.index');
+        Route::post('/announcements', [AnnouncementController::class, 'store'])->name('announcements.store');
+        Route::put('/announcements/{announcement}', [AnnouncementController::class, 'update'])->name('announcements.update');
+        Route::delete('/announcements/{announcement}', [AnnouncementController::class, 'destroy'])->name('announcements.destroy');
 
     });
-
 /*
 |--------------------------------------------------------------------------
 | Area Dosen
@@ -327,3 +342,4 @@ Route::middleware(['auth', 'role:dosen,mahasiswa'])
             ->name('documents.store');
 
     });
+

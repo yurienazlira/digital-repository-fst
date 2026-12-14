@@ -1,4 +1,4 @@
-@extends('layouts.panel')
+﻿@extends('layouts.panel')
 
 @section('title', __('ui.dashboard.title').' — Digital Repository FST UIN Jakarta')
 
@@ -19,6 +19,27 @@
     </section>
 
     @include('partials.alerts')
+
+    @if (isset($announcements) && $announcements->isNotEmpty())
+        <section class="panel-section" style="margin-top: 1.5rem; margin-bottom: 1.75rem;">
+            <div class="panel-card" style="padding: 1.5rem 1.65rem;">
+                <h2 class="panel-section-title" style="margin-bottom: 1rem;">📢 Pengumuman Sivitas Akademika</h2>
+                <div style="display: grid; gap: .9rem;">
+                    @foreach ($announcements as $ann)
+                        <div style="padding: 1rem 1.25rem; border-radius: .75rem; border-left: 4px solid {{ $ann->tipe === 'warning' ? '#d97706' : ($ann->tipe === 'success' ? '#16a34a' : '#1d4ed8') }}; background: #f8fafc;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap;">
+                                <div style="font-weight: 700; color: #0f172a; font-size: .98rem;">{{ $ann->judul }}</div>
+                                <span style="font-size: .75rem; font-weight: 600; padding: .2rem .55rem; border-radius: 999px; background: {{ $ann->tipe === 'warning' ? '#fef3c7' : ($ann->tipe === 'success' ? '#dcfce7' : '#dbeafe') }}; color: {{ $ann->tipe === 'warning' ? '#92400e' : ($ann->tipe === 'success' ? '#166534' : '#1e40af') }};">
+                                    {{ ucfirst($ann->tipe) }}
+                                </span>
+                            </div>
+                            <p style="margin: .4rem 0 0; font-size: .92rem; color: #334155; line-height: 1.5;">{{ $ann->konten }}</p>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
 
     <div class="stat-grid">
         <div class="stat-card">
@@ -70,14 +91,14 @@
             </a>
 
             <a href="{{ route('history.index') }}" class="quick-card">
-                <span class="quick-icon" aria-hidden="true">🕘</span>
+                <span class="quick-icon" aria-hidden="true">🕛</span>
                 <span class="quick-title">{{ __('ui.dashboard.history_title') }}</span>
                 <span class="quick-desc">{{ __('ui.dashboard.history_description') }}</span>
             </a>
 
             @if ($user->isAdmin())
                 <a href="{{ route('admin.dashboard') }}" class="quick-card">
-                    <span class="quick-icon" aria-hidden="true">🛡️</span>
+                    <span class="quick-icon" aria-hidden="true">🛡</span>
                     <span class="quick-title">{{ __('ui.dashboard.admin_panel') }}</span>
                     <span class="quick-desc">{{ __('ui.dashboard.admin_panel_description') }}</span>
                 </a>
@@ -101,7 +122,7 @@
 
             @if ($user->isDosen() || $user->isMahasiswa())
                 <a href="{{ route('documents.create') }}" class="quick-card">
-                    <span class="quick-icon" aria-hidden="true">⬆️</span>
+                    <span class="quick-icon" aria-hidden="true">⬆</span>
                     <span class="quick-title">{{ __('ui.dashboard.upload_title') }}</span>
                     <span class="quick-desc">{{ __('ui.dashboard.upload_description') }}</span>
                 </a>
