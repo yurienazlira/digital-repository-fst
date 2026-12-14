@@ -1,0 +1,73 @@
+/* ============================================================
+   Komponen bersama — Digital Repository FST UIN Jakarta
+   Alert, badge role, dan elemen kecil yang dipakai ulang.
+   ============================================================ */
+
+/* ---- Alert ---- */
+.alert {
+  padding: .8rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  font-size: .82rem;
+  line-height: 1.55;
+  margin-bottom: 1rem;
+}
+
+.alert-success {
+  background: #ECFDF5;
+  border-color: #A7F3D0;
+  color: #065F46;
+}
+
+.alert-danger {
+  background: #FEF2F2;
+  border-color: #FECACA;
+  color: #991B1B;
+}
+
+.alert-info {
+  background: #EFF6FF;
+  border-color: #BFDBFE;
+  color: #1E40AF;
+}
+
+.alert ul {
+  margin: .4rem 0 0 1.1rem;
+  padding: 0;
+  list-style: disc;
+}
+
+/* ---- Badge role ---- */
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .18rem .55rem;
+  border-radius: 999px;
+  font-size: .68rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .02em;
+  text-transform: capitalize;
+  vertical-align: middle;
+}
+
+.role-admin {
+  background: rgba(201, 162, 39, .16);
+  color: var(--gold-dark);
+}
+
+.role-dosen {
+  background: rgba(59, 130, 246, .13);
+  color: #1D4ED8;
+}
+
+.role-mahasiswa {
+  background: rgba(16, 185, 129, .13);
+  color: #047857;
+}
+
+.role-staff {
+  background: rgba(107, 114, 128, .14);
+  color: #374151;
+}

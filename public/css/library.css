@@ -1,0 +1,152 @@
+/* ============================================================
+   Library pages — Favorit & Riwayat Membaca
+   ============================================================ */
+
+.library-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 0 48px;
+}
+
+/* ---- Toolbar ---- */
+.library-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+  flex-wrap: wrap;
+}
+
+.library-count {
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--gray-500);
+}
+
+/* ---- Empty state ---- */
+.library-empty {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  background: var(--white);
+  border: 1px dashed var(--border);
+  border-radius: var(--r-lg);
+}
+
+.library-empty-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+  margin-bottom: .75rem;
+  opacity: .55;
+}
+
+.library-empty h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: .4rem;
+}
+
+.library-empty p {
+  font-size: .9rem;
+  color: var(--text-muted);
+  max-width: 420px;
+  margin: 0 auto 1.25rem;
+}
+
+/* ---- History list ---- */
+.history-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.1rem 1.35rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+.history-item:hover {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-md);
+}
+
+.history-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.history-badge {
+  display: inline-block;
+  padding: .15rem .55rem;
+  border-radius: 999px;
+  background: var(--gold-pale);
+  color: var(--gold-dark);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  margin-bottom: .4rem;
+}
+
+.history-title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: .35rem;
+}
+
+.history-title a {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.history-title a:hover {
+  color: var(--gold-dark);
+}
+
+.history-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  font-size: .78rem;
+  color: var(--text-muted);
+}
+
+.history-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+}
+
+.history-meta svg {
+  color: var(--gray-500);
+}
+
+.history-actions {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .history-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .history-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

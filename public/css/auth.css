@@ -1,0 +1,763 @@
+/* ============================================================
+   Halaman Autentikasi — Digital Repository FST UIN Jakarta
+   Split layout: foto gedung UIN + panel form.
+   Memakai variabel warna dari public/css/app.css.
+   ============================================================ */
+
+/* ---------- Dasar halaman ---------- */
+body.auth-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--gray-50);
+  color: var(--text);
+}
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ============================================================
+   PANEL VISUAL — foto gedung
+   ============================================================ */
+.auth-visual {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 90% at 12% 8%, #2A4080 0%, transparent 55%),
+    linear-gradient(160deg, #16294F 0%, #0B1730 100%);
+}
+
+.auth-visual-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #12244A;
+  background-image: var(--auth-photo, none);
+  background-size: cover;
+  background-position: center 34%;
+  background-repeat: no-repeat;
+  filter: saturate(.9) contrast(1.04) brightness(.9);
+  transform: scale(1.015);
+}
+
+/* Saat foto belum tersedia: tekstur arsitektural tipis sebagai fallback */
+.auth-visual-photo.is-empty::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(120% 85% at 28% 18%, #000 28%, transparent 76%);
+  mask-image: radial-gradient(120% 85% at 28% 18%, #000 28%, transparent 76%);
+}
+
+/* Lengkung dekoratif, mengikuti bentuk arch gedung */
+.auth-visual-arch {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: -48%;
+  width: min(80%, 640px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border: 1px solid rgba(201, 162, 39, .20);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 28px rgba(255, 255, 255, .028),
+    0 0 0 29px rgba(201, 162, 39, .07);
+  pointer-events: none;
+}
+
+.auth-visual-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(180deg,
+      rgba(8, 17, 36, .48) 0%,
+      rgba(8, 17, 36, .50) 30%,
+      rgba(8, 17, 36, .56) 55%,
+      rgba(7, 15, 32, .72) 78%,
+      rgba(6, 13, 28, .92) 100%),
+    linear-gradient(95deg,
+      rgba(8, 17, 36, .60) 0%,
+      rgba(8, 17, 36, .26) 55%,
+      rgba(8, 17, 36, .38) 100%);
+  pointer-events: none;
+}
+
+.auth-visual-inner {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.75rem;
+  padding: clamp(1.85rem, 3.6vw, 3.4rem);
+  color: #fff;
+}
+
+/* ---------- Brand di atas foto ---------- */
+.auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .8rem;
+  align-self: flex-start;
+  color: #fff;
+}
+
+.auth-brand-mark {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .10);
+  border: 1px solid rgba(255, 255, 255, .20);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.auth-brand-mark img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.auth-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.auth-brand-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+
+.auth-brand-sub {
+  margin-top: .18rem;
+  font-size: .63rem;
+  font-weight: 500;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .58);
+}
+
+/* ---------- Copy utama ---------- */
+.auth-visual-copy {
+  max-width: 30rem;
+}
+
+.auth-visual-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.auth-visual-eyebrow::before {
+  content: "";
+  width: 30px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-light), rgba(240, 200, 66, 0));
+}
+
+.auth-visual-title {
+  margin: .75rem 0 .8rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.7rem, 2.5vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+  text-shadow: 0 2px 20px rgba(4, 10, 24, .45);
+}
+
+.auth-visual-desc {
+  max-width: 26rem;
+  font-size: .88rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, .72);
+  text-shadow: 0 1px 12px rgba(4, 10, 24, .5);
+}
+
+/* ---------- Footer visual ---------- */
+.auth-visual-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+}
+
+.auth-visual-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.auth-visual-tags li {
+  padding: .28rem .6rem;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .05);
+  font-size: .64rem;
+  font-weight: 600;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .76);
+}
+
+.auth-visual-location {
+  font-size: .67rem;
+  letter-spacing: .03em;
+  color: rgba(255, 255, 255, .48);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   PANEL FORM
+   ============================================================ */
+.auth-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2rem, 4vw, 3.5rem);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(201, 162, 39, .10), transparent 44%),
+    radial-gradient(circle at 0% 100%, rgba(42, 64, 128, .07), transparent 48%),
+    var(--gray-50);
+}
+
+.auth-panel-inner {
+  width: 100%;
+  max-width: 26.5rem;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Kartu ---------- */
+.auth-card {
+  position: relative;
+  padding: clamp(1.7rem, 3vw, 2.4rem);
+  background: var(--white);
+  border: 1px solid rgba(15, 30, 61, .07);
+  border-radius: var(--r-xl);
+  box-shadow:
+    0 1px 2px rgba(15, 30, 61, .04),
+    0 14px 34px -14px rgba(15, 30, 61, .18),
+    0 34px 70px -36px rgba(15, 30, 61, .24);
+  overflow: hidden;
+}
+
+.auth-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold) 42%, var(--gold-light));
+}
+
+.auth-card-head {
+  margin-bottom: 1.35rem;
+}
+
+.auth-eyebrow {
+  display: inline-block;
+  font-size: .64rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+
+.auth-title {
+  margin-top: .5rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.45rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  color: var(--navy);
+}
+
+.auth-subtitle {
+  margin-top: .55rem;
+  font-size: .83rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.auth-card .alert {
+  margin-bottom: 1.1rem;
+}
+
+/* ---------- Form ---------- */
+.auth-form {
+  margin-top: .25rem;
+}
+
+.auth-field {
+  margin-bottom: 1rem;
+}
+
+.auth-label {
+  display: block;
+  margin-bottom: .4rem;
+  font-size: .76rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: var(--navy);
+}
+
+.auth-input-wrap {
+  position: relative;
+}
+
+.auth-input-icon {
+  position: absolute;
+  top: 50%;
+  left: .9rem;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  color: var(--gray-500);
+  pointer-events: none;
+  transition: color .2s ease;
+}
+
+.auth-input-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.auth-input {
+  width: 100%;
+  padding: .82rem 1rem .82rem 2.7rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--gray-50);
+  color: var(--text);
+  font: inherit;
+  font-size: .9rem;
+  line-height: 1.4;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.auth-input::placeholder {
+  color: #A0AEC0;
+}
+
+.auth-input:hover {
+  border-color: #CBD5E0;
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, .16);
+}
+
+.auth-input-wrap:focus-within .auth-input-icon {
+  color: var(--gold-dark);
+}
+
+.auth-input.is-invalid {
+  border-color: #EF4444;
+  background: #FFFBFB;
+}
+
+.auth-input.is-invalid:focus {
+  border-color: #EF4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, .12);
+}
+
+.auth-input-wrap:has(.is-invalid) .auth-input-icon {
+  color: #DC2626;
+}
+
+.auth-error {
+  margin-top: .4rem;
+  font-size: .74rem;
+  line-height: 1.5;
+  color: #DC2626;
+}
+
+/* ---------- Baris remember ---------- */
+.auth-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: .35rem 0 1.2rem;
+}
+
+.auth-check {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .78rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.auth-check input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--gray-300);
+  border-radius: 4px;
+  background: var(--white);
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.auth-check input:checked {
+  border-color: var(--gold);
+  background-color: var(--gold);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 5.2 4.2 8.4 11 1.6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size: 10px 8px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.auth-check input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, .22);
+}
+
+.auth-secure {
+  display: inline-flex;
+  align-items: center;
+  gap: .32rem;
+  font-size: .7rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: var(--gray-500);
+}
+
+.auth-secure svg {
+  width: 13px;
+  height: 13px;
+  color: var(--gold-dark);
+}
+
+/* ---------- Tombol submit ---------- */
+.auth-submit {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .85rem 1rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: var(--white);
+  font-size: .88rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  box-shadow:
+    0 10px 24px -10px rgba(160, 125, 16, .55),
+    inset 0 1px 0 rgba(255, 255, 255, .22);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.auth-submit svg {
+  width: 16px;
+  height: 16px;
+  transition: transform .2s ease;
+}
+
+.auth-submit:hover {
+  transform: translateY(-1px);
+  filter: saturate(1.05) brightness(1.02);
+  box-shadow:
+    0 14px 28px -10px rgba(160, 125, 16, .62),
+    inset 0 1px 0 rgba(255, 255, 255, .26);
+}
+
+.auth-submit:hover svg {
+  transform: translateX(2px);
+}
+
+.auth-submit:active {
+  transform: translateY(0);
+}
+
+.auth-submit:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(201, 162, 39, .30),
+    0 10px 24px -10px rgba(160, 125, 16, .55);
+}
+
+/* ---------- Catatan & tautan bawah ---------- */
+.auth-note {
+  margin-top: 1.3rem;
+  padding-top: 1.1rem;
+  border-top: 1px dashed var(--gray-200);
+  font-size: .74rem;
+  line-height: 1.65;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.auth-note strong {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.auth-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  align-self: center;
+  margin-top: 1.35rem;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--navy);
+  transition: color .2s ease, gap .2s ease;
+}
+
+.auth-back svg {
+  width: 15px;
+  height: 15px;
+}
+
+.auth-back:hover {
+  gap: .58rem;
+  color: var(--gold-dark);
+}
+
+.auth-back:focus-visible,
+.auth-brand:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.auth-copyright {
+  margin-top: 1.6rem;
+  text-align: center;
+  font-size: .66rem;
+  letter-spacing: .01em;
+  color: #94A3B8;
+}
+
+/* ============================================================
+   RESPONSIF
+   ============================================================ */
+
+/* Tablet & mobile: tumpuk vertikal, foto menjadi banner atas */
+@media (max-width: 1023px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+
+  .auth-visual {
+    min-height: 340px;
+    max-height: 380px;
+  }
+
+  .auth-visual-photo {
+    background-position: center 30%;
+  }
+
+  .auth-visual-arch {
+    bottom: -70%;
+    width: min(70%, 520px);
+  }
+
+  .auth-visual-inner {
+    gap: 1.5rem;
+    padding: 1.75rem 1.5rem 4.5rem;
+  }
+
+  .auth-visual-title {
+    margin: .55rem 0 0;
+    font-size: 1.55rem;
+  }
+
+  .auth-visual-desc {
+    display: none;
+  }
+
+  .auth-visual-footer {
+    display: none;
+  }
+
+  .auth-panel {
+    justify-content: flex-start;
+    margin-top: -2.5rem;
+    padding: 0 1.5rem 2.5rem;
+    background: transparent;
+  }
+
+  .auth-panel-inner {
+    max-width: 34rem;
+  }
+
+  .auth-card {
+    border-radius: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .auth-visual {
+    min-height: 260px;
+    max-height: 285px;
+  }
+
+  .auth-visual-inner {
+    padding: 1.35rem 1.2rem 3.75rem;
+    gap: 1.1rem;
+  }
+
+  .auth-brand {
+    gap: .65rem;
+  }
+
+  .auth-brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+
+  .auth-brand-mark img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .auth-brand-name {
+    font-size: .9rem;
+  }
+
+  .auth-brand-sub {
+    font-size: .58rem;
+    letter-spacing: .07em;
+  }
+
+  .auth-visual-eyebrow {
+    font-size: .6rem;
+  }
+
+  .auth-visual-title {
+    font-size: 1.28rem;
+    line-height: 1.28;
+  }
+
+  .auth-panel {
+    margin-top: -1.9rem;
+    padding: 0 1.1rem 2rem;
+  }
+
+  .auth-card {
+    padding: 1.55rem 1.3rem;
+    border-radius: 16px;
+  }
+
+  .auth-title {
+    font-size: 1.4rem;
+  }
+
+  .auth-subtitle {
+    font-size: .8rem;
+  }
+
+  /* Cegah auto-zoom pada iOS */
+  .auth-input {
+    font-size: 16px;
+  }
+
+  .auth-secure {
+    display: none;
+  }
+
+  .auth-copyright {
+    font-size: .62rem;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 360px) {
+  .auth-visual {
+    min-height: 230px;
+  }
+
+  .auth-visual-title {
+    font-size: 1.15rem;
+  }
+
+  .auth-card {
+    padding: 1.35rem 1.1rem;
+  }
+}
+
+/* Layar desktop pendek: rapatkan copy agar tidak terpotong */
+@media (min-width: 1024px) and (max-height: 720px) {
+  .auth-visual-inner {
+    gap: 1.5rem;
+  }
+
+  .auth-visual-title {
+    font-size: 1.55rem;
+    margin: .5rem 0 .45rem;
+  }
+
+  .auth-visual-desc {
+    display: none;
+  }
+
+  .auth-visual-footer {
+    padding-top: .8rem;
+  }
+
+  .auth-card {
+    padding: 1.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-input,
+  .auth-check input,
+  .auth-submit,
+  .auth-submit svg,
+  .auth-back,
+  .auth-input-icon {
+    transition: none;
+  }
+
+  .auth-submit:hover {
+    transform: none;
+  }
+}
